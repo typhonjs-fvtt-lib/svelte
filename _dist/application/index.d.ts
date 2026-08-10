@@ -75,6 +75,18 @@ declare class SvelteApp<Options extends SvelteApp.Options = SvelteApp.Options>
    */
   get svelte(): SvelteApp.API.Svelte<Options>;
   /**
+   * Provide an override to set this application as the active window regardless of z-index. Changes behaviour from
+   * Foundry core.
+   *
+   * @param {object} [opts] - Optional parameters.
+   *
+   * @param {boolean} [opts.focus=true] - When true and the active element is not contained in the app `elementTarget`
+   *        is focused..
+   *
+   * @param {boolean} [opts.force=false] - Force bring to top; will increment z-index by popOut order.
+   */
+  bringToTop({ focus, force }?: { focus?: boolean; force?: boolean }): void;
+  /**
    * Specify the set of config buttons which should appear in the SvelteApp header. Buttons should be returned as
    * an Array of objects. The header buttons which are added to the application can be modified by the
    * `getApplicationHeaderButtons` hook.

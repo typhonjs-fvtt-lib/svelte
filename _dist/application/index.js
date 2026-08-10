@@ -2150,9 +2150,6 @@ class SvelteApp extends Application
     *        is focused..
     *
     * @param {boolean} [opts.force=false] - Force bring to top; will increment z-index by popOut order.
-    *
-    * @ignore
-    * @internal
     */
    bringToTop({ focus = true, force = false } = {})
    {
