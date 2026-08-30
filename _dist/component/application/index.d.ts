@@ -16,34 +16,9 @@ import { Readable } from 'svelte/store';
  *
  */
 declare class ApplicationShell extends SvelteComponent<
-  {
-    transition?: () => undefined;
-    draggable?: any;
-    elementContent?: HTMLElement;
-    elementRoot?: HTMLElement;
-    contentOffsetWidth?: boolean;
-    contentOffsetHeight?: boolean;
-    contentWidth?: boolean;
-    contentHeight?: boolean;
-    draggableOptions?: any;
-    padToVisualEdge?: _typhonjs_svelte_runtime_base_svelte_action_dom_style.VisualEdgeSides;
-    scrollContainer?: boolean | _typhonjs_svelte_runtime_base_svelte_component_container.TJSScrollContainerData;
-    stylesApp?: any;
-    stylesContent?: any;
-    appOffsetHeight?: boolean;
-    appOffsetWidth?: boolean;
-    inTransition?: () => undefined;
-    outTransition?: () => undefined;
-    transitionOptions?: any;
-    inTransitionOptions?: {};
-    outTransitionOptions?: {};
-  },
-  {
-    [evt: string]: CustomEvent<any>;
-  },
-  {
-    default: {};
-  }
+  ApplicationShell.Props,
+  ApplicationShell.Events,
+  ApplicationShell.Slots
 > {
   /** Setter for {@link ApplicationShell.Props.elementContent | elementContent} prop. */
   set elementContent(_: HTMLElement);
@@ -94,58 +69,58 @@ declare class ApplicationShell extends SvelteComponent<
   get stylesContent(): any;
 
   /** Setter for {@link ApplicationShell.Props.appOffsetHeight | appOffsetHeight} prop. */
-  set appOffsetHeight(_: boolean);
+  set appOffsetHeight(_: boolean | undefined);
 
   /** Getter for {@link ApplicationShell.Props.appOffsetHeight | appOffsetHeight} prop. */
-  get appOffsetHeight(): boolean;
+  get appOffsetHeight(): boolean | undefined;
 
   /** Setter for {@link ApplicationShell.Props.appOffsetWidth | appOffsetWidth} prop. */
-  set appOffsetWidth(_: boolean);
+  set appOffsetWidth(_: boolean | undefined);
 
   /** Getter for {@link ApplicationShell.Props.appOffsetWidth | appOffsetWidth} prop. */
-  get appOffsetWidth(): boolean;
+  get appOffsetWidth(): boolean | undefined;
 
   /** Setter for {@link ApplicationShell.Props.contentOffsetHeight | contentOffsetHeight} prop. */
-  set contentOffsetHeight(_: boolean);
+  set contentOffsetHeight(_: boolean | undefined);
 
   /** Getter for {@link ApplicationShell.Props.contentOffsetHeight | contentOffsetHeight} prop. */
-  get contentOffsetHeight(): boolean;
+  get contentOffsetHeight(): boolean | undefined;
 
   /** Setter for {@link ApplicationShell.Props.contentOffsetWidth | contentOffsetWidth} prop. */
-  set contentOffsetWidth(_: boolean);
+  set contentOffsetWidth(_: boolean | undefined);
 
   /** Getter for {@link ApplicationShell.Props.contentOffsetWidth | contentOffsetWidth} prop. */
-  get contentOffsetWidth(): boolean;
+  get contentOffsetWidth(): boolean | undefined;
 
   /** Setter for {@link ApplicationShell.Props.contentHeight | contentHeight} prop. */
-  set contentHeight(_: boolean);
+  set contentHeight(_: boolean | undefined);
 
   /** Getter for {@link ApplicationShell.Props.contentHeight | contentHeight} prop. */
-  get contentHeight(): boolean;
+  get contentHeight(): boolean | undefined;
 
   /** Setter for {@link ApplicationShell.Props.contentWidth | contentWidth} prop. */
-  set contentWidth(_: boolean);
+  set contentWidth(_: boolean | undefined);
 
   /** Getter for {@link ApplicationShell.Props.contentWidth | contentWidth} prop. */
-  get contentWidth(): boolean;
+  get contentWidth(): boolean | undefined;
 
   /** Setter for {@link ApplicationShell.Props.transition | transition} prop. */
-  set transition(_: () => undefined);
+  set transition(_: (() => undefined) | undefined);
 
   /** Getter for {@link ApplicationShell.Props.transition | transition} prop. */
-  get transition(): () => undefined;
+  get transition(): (() => undefined) | undefined;
 
   /** Setter for {@link ApplicationShell.Props.inTransition | inTransition} prop. */
-  set inTransition(_: () => undefined);
+  set inTransition(_: (() => undefined) | undefined);
 
   /** Getter for {@link ApplicationShell.Props.inTransition | inTransition} prop. */
-  get inTransition(): () => undefined;
+  get inTransition(): (() => undefined) | undefined;
 
   /** Setter for {@link ApplicationShell.Props.outTransition | outTransition} prop. */
-  set outTransition(_: () => undefined);
+  set outTransition(_: (() => undefined) | undefined);
 
   /** Getter for {@link ApplicationShell.Props.outTransition | outTransition} prop. */
-  get outTransition(): () => undefined;
+  get outTransition(): (() => undefined) | undefined;
 
   /** Setter for {@link ApplicationShell.Props.transitionOptions | transitionOptions} prop. */
   set transitionOptions(_: any);
@@ -154,42 +129,57 @@ declare class ApplicationShell extends SvelteComponent<
   get transitionOptions(): any;
 
   /** Setter for {@link ApplicationShell.Props.inTransitionOptions | inTransitionOptions} prop. */
-  set inTransitionOptions(_: {});
+  set inTransitionOptions(_: {} | undefined);
 
   /** Getter for {@link ApplicationShell.Props.inTransitionOptions | inTransitionOptions} prop. */
-  get inTransitionOptions(): {};
+  get inTransitionOptions(): {} | undefined;
 
   /** Setter for {@link ApplicationShell.Props.outTransitionOptions | outTransitionOptions} prop. */
-  set outTransitionOptions(_: {});
+  set outTransitionOptions(_: {} | undefined);
 
   /** Getter for {@link ApplicationShell.Props.outTransitionOptions | outTransitionOptions} prop. */
-  get outTransitionOptions(): {};
+  get outTransitionOptions(): {} | undefined;
 }
 
 /** Event / Prop / Slot type aliases for {@link ApplicationShell | associated component}. */
 declare namespace ApplicationShell {
   /** Props type alias for {@link ApplicationShell | associated component}. */
   export type Props = {
-    transition?: () => undefined;
+    transition?: (() => undefined) | undefined;
     draggable?: any;
+    /** @type {HTMLElement} */
     elementContent?: HTMLElement;
+    /** @type {HTMLElement} */
     elementRoot?: HTMLElement;
-    contentOffsetWidth?: boolean;
-    contentOffsetHeight?: boolean;
-    contentWidth?: boolean;
-    contentHeight?: boolean;
+    contentOffsetWidth?: boolean | undefined;
+    contentOffsetHeight?: boolean | undefined;
+    contentWidth?: boolean | undefined;
+    contentHeight?: boolean | undefined;
     draggableOptions?: any;
-    padToVisualEdge?: any;
-    scrollContainer?: any;
+    /**
+     * When true, the inline styles for padding of the `.window-content` / main slot is adjusted for any visual edge
+     * insets / border image applied to `.window-content` allowing the main slot to take up the entire visual content
+     * space. You may also specify specific sides for application of visual edge padding inset constraints.
+     *
+     * @type {import('@typhonjs-svelte/runtime-base/svelte/action/dom/style').VisualEdgeSides}
+     */
+    padToVisualEdge?: _typhonjs_svelte_runtime_base_svelte_action_dom_style.VisualEdgeSides;
+    /**
+     * When true, or a `TJSScrollContainerData` object is defined the app shell slot is wrapped with a
+     * {@link #runtime/svelte/component/container!TJSScrollContainer} component.
+     *
+     * @type {boolean | import('@typhonjs-svelte/runtime-base/svelte/component/container').TJSScrollContainerData}
+     */
+    scrollContainer?: boolean | _typhonjs_svelte_runtime_base_svelte_component_container.TJSScrollContainerData;
     stylesApp?: any;
     stylesContent?: any;
-    appOffsetHeight?: boolean;
-    appOffsetWidth?: boolean;
-    inTransition?: () => undefined;
-    outTransition?: () => undefined;
+    appOffsetHeight?: boolean | undefined;
+    appOffsetWidth?: boolean | undefined;
+    inTransition?: (() => undefined) | undefined;
+    outTransition?: (() => undefined) | undefined;
     transitionOptions?: any;
-    inTransitionOptions?: {};
-    outTransitionOptions?: {};
+    inTransitionOptions?: {} | undefined;
+    outTransitionOptions?: {} | undefined;
   };
   /** Events type alias for {@link ApplicationShell | associated component}. */
   export type Events = { [evt: string]: CustomEvent<any> };
@@ -209,30 +199,9 @@ declare namespace ApplicationShell {
  *
  */
 declare class EmptyApplicationShell extends SvelteComponent<
-  {
-    transition?: () => undefined;
-    elementContent?: HTMLElement;
-    elementRoot?: HTMLElement;
-    contentOffsetWidth?: boolean;
-    contentOffsetHeight?: boolean;
-    contentWidth?: boolean;
-    contentHeight?: boolean;
-    scrollContainer?: boolean | _typhonjs_svelte_runtime_base_svelte_component_container.TJSScrollContainerData;
-    stylesApp?: any;
-    appOffsetHeight?: boolean;
-    appOffsetWidth?: boolean;
-    inTransition?: () => undefined;
-    outTransition?: () => undefined;
-    transitionOptions?: any;
-    inTransitionOptions?: {};
-    outTransitionOptions?: {};
-  },
-  {
-    [evt: string]: CustomEvent<any>;
-  },
-  {
-    default: {};
-  }
+  EmptyApplicationShell.Props,
+  EmptyApplicationShell.Events,
+  EmptyApplicationShell.Slots
 > {
   /** Setter for {@link EmptyApplicationShell.Props.elementContent | elementContent} prop. */
   set elementContent(_: HTMLElement);
@@ -259,58 +228,58 @@ declare class EmptyApplicationShell extends SvelteComponent<
   get stylesApp(): any;
 
   /** Setter for {@link EmptyApplicationShell.Props.appOffsetHeight | appOffsetHeight} prop. */
-  set appOffsetHeight(_: boolean);
+  set appOffsetHeight(_: boolean | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.appOffsetHeight | appOffsetHeight} prop. */
-  get appOffsetHeight(): boolean;
+  get appOffsetHeight(): boolean | undefined;
 
   /** Setter for {@link EmptyApplicationShell.Props.appOffsetWidth | appOffsetWidth} prop. */
-  set appOffsetWidth(_: boolean);
+  set appOffsetWidth(_: boolean | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.appOffsetWidth | appOffsetWidth} prop. */
-  get appOffsetWidth(): boolean;
+  get appOffsetWidth(): boolean | undefined;
 
   /** Setter for {@link EmptyApplicationShell.Props.contentOffsetHeight | contentOffsetHeight} prop. */
-  set contentOffsetHeight(_: boolean);
+  set contentOffsetHeight(_: boolean | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.contentOffsetHeight | contentOffsetHeight} prop. */
-  get contentOffsetHeight(): boolean;
+  get contentOffsetHeight(): boolean | undefined;
 
   /** Setter for {@link EmptyApplicationShell.Props.contentOffsetWidth | contentOffsetWidth} prop. */
-  set contentOffsetWidth(_: boolean);
+  set contentOffsetWidth(_: boolean | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.contentOffsetWidth | contentOffsetWidth} prop. */
-  get contentOffsetWidth(): boolean;
+  get contentOffsetWidth(): boolean | undefined;
 
   /** Setter for {@link EmptyApplicationShell.Props.contentHeight | contentHeight} prop. */
-  set contentHeight(_: boolean);
+  set contentHeight(_: boolean | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.contentHeight | contentHeight} prop. */
-  get contentHeight(): boolean;
+  get contentHeight(): boolean | undefined;
 
   /** Setter for {@link EmptyApplicationShell.Props.contentWidth | contentWidth} prop. */
-  set contentWidth(_: boolean);
+  set contentWidth(_: boolean | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.contentWidth | contentWidth} prop. */
-  get contentWidth(): boolean;
+  get contentWidth(): boolean | undefined;
 
   /** Setter for {@link EmptyApplicationShell.Props.transition | transition} prop. */
-  set transition(_: () => undefined);
+  set transition(_: (() => undefined) | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.transition | transition} prop. */
-  get transition(): () => undefined;
+  get transition(): (() => undefined) | undefined;
 
   /** Setter for {@link EmptyApplicationShell.Props.inTransition | inTransition} prop. */
-  set inTransition(_: () => undefined);
+  set inTransition(_: (() => undefined) | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.inTransition | inTransition} prop. */
-  get inTransition(): () => undefined;
+  get inTransition(): (() => undefined) | undefined;
 
   /** Setter for {@link EmptyApplicationShell.Props.outTransition | outTransition} prop. */
-  set outTransition(_: () => undefined);
+  set outTransition(_: (() => undefined) | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.outTransition | outTransition} prop. */
-  get outTransition(): () => undefined;
+  get outTransition(): (() => undefined) | undefined;
 
   /** Setter for {@link EmptyApplicationShell.Props.transitionOptions | transitionOptions} prop. */
   set transitionOptions(_: any);
@@ -319,38 +288,46 @@ declare class EmptyApplicationShell extends SvelteComponent<
   get transitionOptions(): any;
 
   /** Setter for {@link EmptyApplicationShell.Props.inTransitionOptions | inTransitionOptions} prop. */
-  set inTransitionOptions(_: {});
+  set inTransitionOptions(_: {} | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.inTransitionOptions | inTransitionOptions} prop. */
-  get inTransitionOptions(): {};
+  get inTransitionOptions(): {} | undefined;
 
   /** Setter for {@link EmptyApplicationShell.Props.outTransitionOptions | outTransitionOptions} prop. */
-  set outTransitionOptions(_: {});
+  set outTransitionOptions(_: {} | undefined);
 
   /** Getter for {@link EmptyApplicationShell.Props.outTransitionOptions | outTransitionOptions} prop. */
-  get outTransitionOptions(): {};
+  get outTransitionOptions(): {} | undefined;
 }
 
 /** Event / Prop / Slot type aliases for {@link EmptyApplicationShell | associated component}. */
 declare namespace EmptyApplicationShell {
   /** Props type alias for {@link EmptyApplicationShell | associated component}. */
   export type Props = {
-    transition?: () => undefined;
+    transition?: (() => undefined) | undefined;
+    /** @type {HTMLElement} */
     elementContent?: HTMLElement;
+    /** @type {HTMLElement} */
     elementRoot?: HTMLElement;
-    contentOffsetWidth?: boolean;
-    contentOffsetHeight?: boolean;
-    contentWidth?: boolean;
-    contentHeight?: boolean;
-    scrollContainer?: any;
+    contentOffsetWidth?: boolean | undefined;
+    contentOffsetHeight?: boolean | undefined;
+    contentWidth?: boolean | undefined;
+    contentHeight?: boolean | undefined;
+    /**
+     * When true, or a `TJSScrollContainerData` object is defined the app shell slot is wrapped with a
+     * {@link #runtime/svelte/component/container!TJSScrollContainer} component.
+     *
+     * @type {boolean | import('@typhonjs-svelte/runtime-base/svelte/component/container').TJSScrollContainerData}
+     */
+    scrollContainer?: boolean | _typhonjs_svelte_runtime_base_svelte_component_container.TJSScrollContainerData;
     stylesApp?: any;
-    appOffsetHeight?: boolean;
-    appOffsetWidth?: boolean;
-    inTransition?: () => undefined;
-    outTransition?: () => undefined;
+    appOffsetHeight?: boolean | undefined;
+    appOffsetWidth?: boolean | undefined;
+    inTransition?: (() => undefined) | undefined;
+    outTransition?: (() => undefined) | undefined;
     transitionOptions?: any;
-    inTransitionOptions?: {};
-    outTransitionOptions?: {};
+    inTransitionOptions?: {} | undefined;
+    outTransitionOptions?: {} | undefined;
   };
   /** Events type alias for {@link EmptyApplicationShell | associated component}. */
   export type Events = { [evt: string]: CustomEvent<any> };
@@ -376,185 +353,175 @@ declare namespace EmptyApplicationShell {
  * '--tjs-app-background': Controls the app background image; set in main `index.js`.
  * ```
  */
-declare class TjsApplicationShell extends SvelteComponent<
-  {
-    transition?: () => undefined;
+declare class TJSApplicationShell extends SvelteComponent<
+  TJSApplicationShell.Props,
+  TJSApplicationShell.Events,
+  TJSApplicationShell.Slots
+> {
+  /** Setter for {@link TJSApplicationShell.Props.elementContent | elementContent} prop. */
+  set elementContent(_: HTMLElement);
+
+  /** Getter for {@link TJSApplicationShell.Props.elementContent | elementContent} prop. */
+  get elementContent(): HTMLElement;
+
+  /** Setter for {@link TJSApplicationShell.Props.elementRoot | elementRoot} prop. */
+  set elementRoot(_: HTMLElement);
+
+  /** Getter for {@link TJSApplicationShell.Props.elementRoot | elementRoot} prop. */
+  get elementRoot(): HTMLElement;
+
+  /** Setter for {@link TJSApplicationShell.Props.draggable | draggable} prop. */
+  set draggable(_: any);
+
+  /** Getter for {@link TJSApplicationShell.Props.draggable | draggable} prop. */
+  get draggable(): any;
+
+  /** Setter for {@link TJSApplicationShell.Props.draggableOptions | draggableOptions} prop. */
+  set draggableOptions(_: any);
+
+  /** Getter for {@link TJSApplicationShell.Props.draggableOptions | draggableOptions} prop. */
+  get draggableOptions(): any;
+
+  /** Setter for {@link TJSApplicationShell.Props.padToVisualEdge | padToVisualEdge} prop. */
+  set padToVisualEdge(_: _typhonjs_svelte_runtime_base_svelte_action_dom_style.VisualEdgeSides);
+
+  /** Getter for {@link TJSApplicationShell.Props.padToVisualEdge | padToVisualEdge} prop. */
+  get padToVisualEdge(): _typhonjs_svelte_runtime_base_svelte_action_dom_style.VisualEdgeSides;
+
+  /** Setter for {@link TJSApplicationShell.Props.scrollContainer | scrollContainer} prop. */
+  set scrollContainer(_: boolean | _typhonjs_svelte_runtime_base_svelte_component_container.TJSScrollContainerData);
+
+  /** Getter for {@link TJSApplicationShell.Props.scrollContainer | scrollContainer} prop. */
+  get scrollContainer(): boolean | _typhonjs_svelte_runtime_base_svelte_component_container.TJSScrollContainerData;
+
+  /** Setter for {@link TJSApplicationShell.Props.stylesApp | stylesApp} prop. */
+  set stylesApp(_: any);
+
+  /** Getter for {@link TJSApplicationShell.Props.stylesApp | stylesApp} prop. */
+  get stylesApp(): any;
+
+  /** Setter for {@link TJSApplicationShell.Props.stylesContent | stylesContent} prop. */
+  set stylesContent(_: any);
+
+  /** Getter for {@link TJSApplicationShell.Props.stylesContent | stylesContent} prop. */
+  get stylesContent(): any;
+
+  /** Setter for {@link TJSApplicationShell.Props.appOffsetHeight | appOffsetHeight} prop. */
+  set appOffsetHeight(_: boolean | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.appOffsetHeight | appOffsetHeight} prop. */
+  get appOffsetHeight(): boolean | undefined;
+
+  /** Setter for {@link TJSApplicationShell.Props.appOffsetWidth | appOffsetWidth} prop. */
+  set appOffsetWidth(_: boolean | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.appOffsetWidth | appOffsetWidth} prop. */
+  get appOffsetWidth(): boolean | undefined;
+
+  /** Setter for {@link TJSApplicationShell.Props.contentOffsetHeight | contentOffsetHeight} prop. */
+  set contentOffsetHeight(_: boolean | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.contentOffsetHeight | contentOffsetHeight} prop. */
+  get contentOffsetHeight(): boolean | undefined;
+
+  /** Setter for {@link TJSApplicationShell.Props.contentOffsetWidth | contentOffsetWidth} prop. */
+  set contentOffsetWidth(_: boolean | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.contentOffsetWidth | contentOffsetWidth} prop. */
+  get contentOffsetWidth(): boolean | undefined;
+
+  /** Setter for {@link TJSApplicationShell.Props.contentHeight | contentHeight} prop. */
+  set contentHeight(_: boolean | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.contentHeight | contentHeight} prop. */
+  get contentHeight(): boolean | undefined;
+
+  /** Setter for {@link TJSApplicationShell.Props.contentWidth | contentWidth} prop. */
+  set contentWidth(_: boolean | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.contentWidth | contentWidth} prop. */
+  get contentWidth(): boolean | undefined;
+
+  /** Setter for {@link TJSApplicationShell.Props.transition | transition} prop. */
+  set transition(_: (() => undefined) | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.transition | transition} prop. */
+  get transition(): (() => undefined) | undefined;
+
+  /** Setter for {@link TJSApplicationShell.Props.inTransition | inTransition} prop. */
+  set inTransition(_: (() => undefined) | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.inTransition | inTransition} prop. */
+  get inTransition(): (() => undefined) | undefined;
+
+  /** Setter for {@link TJSApplicationShell.Props.outTransition | outTransition} prop. */
+  set outTransition(_: (() => undefined) | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.outTransition | outTransition} prop. */
+  get outTransition(): (() => undefined) | undefined;
+
+  /** Setter for {@link TJSApplicationShell.Props.transitionOptions | transitionOptions} prop. */
+  set transitionOptions(_: any);
+
+  /** Getter for {@link TJSApplicationShell.Props.transitionOptions | transitionOptions} prop. */
+  get transitionOptions(): any;
+
+  /** Setter for {@link TJSApplicationShell.Props.inTransitionOptions | inTransitionOptions} prop. */
+  set inTransitionOptions(_: {} | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.inTransitionOptions | inTransitionOptions} prop. */
+  get inTransitionOptions(): {} | undefined;
+
+  /** Setter for {@link TJSApplicationShell.Props.outTransitionOptions | outTransitionOptions} prop. */
+  set outTransitionOptions(_: {} | undefined);
+
+  /** Getter for {@link TJSApplicationShell.Props.outTransitionOptions | outTransitionOptions} prop. */
+  get outTransitionOptions(): {} | undefined;
+}
+
+/** Event / Prop / Slot type aliases for {@link TJSApplicationShell | associated component}. */
+declare namespace TJSApplicationShell {
+  /** Props type alias for {@link TJSApplicationShell | associated component}. */
+  export type Props = {
+    transition?: (() => undefined) | undefined;
     draggable?: any;
+    /** @type {HTMLElement} */
     elementContent?: HTMLElement;
+    /** @type {HTMLElement} */
     elementRoot?: HTMLElement;
-    contentOffsetWidth?: boolean;
-    contentOffsetHeight?: boolean;
-    contentWidth?: boolean;
-    contentHeight?: boolean;
+    contentOffsetWidth?: boolean | undefined;
+    contentOffsetHeight?: boolean | undefined;
+    contentWidth?: boolean | undefined;
+    contentHeight?: boolean | undefined;
     draggableOptions?: any;
+    /**
+     * When true, the inline styles for padding of the `.window-content` / main slot is adjusted for any visual edge
+     * insets / border image applied to `.window-content` allowing the main slot to take up the entire visual content
+     * space. You may also specify specific sides for application of visual edge padding inset constraints.
+     *
+     * @type {import('@typhonjs-svelte/runtime-base/svelte/action/dom/style').VisualEdgeSides}
+     */
     padToVisualEdge?: _typhonjs_svelte_runtime_base_svelte_action_dom_style.VisualEdgeSides;
+    /**
+     * When true, or a `TJSScrollContainerData` object is defined the app shell slot is wrapped with a
+     * {@link #runtime/svelte/component/container!TJSScrollContainer} component.
+     *
+     * @type {boolean | import('@typhonjs-svelte/runtime-base/svelte/component/container').TJSScrollContainerData}
+     */
     scrollContainer?: boolean | _typhonjs_svelte_runtime_base_svelte_component_container.TJSScrollContainerData;
     stylesApp?: any;
     stylesContent?: any;
-    appOffsetHeight?: boolean;
-    appOffsetWidth?: boolean;
-    inTransition?: () => undefined;
-    outTransition?: () => undefined;
+    appOffsetHeight?: boolean | undefined;
+    appOffsetWidth?: boolean | undefined;
+    inTransition?: (() => undefined) | undefined;
+    outTransition?: (() => undefined) | undefined;
     transitionOptions?: any;
-    inTransitionOptions?: {};
-    outTransitionOptions?: {};
-  },
-  {
-    [evt: string]: CustomEvent<any>;
-  },
-  {
-    default: {};
-  }
-> {
-  /** Setter for {@link TjsApplicationShell.Props.elementContent | elementContent} prop. */
-  set elementContent(_: HTMLElement);
-
-  /** Getter for {@link TjsApplicationShell.Props.elementContent | elementContent} prop. */
-  get elementContent(): HTMLElement;
-
-  /** Setter for {@link TjsApplicationShell.Props.elementRoot | elementRoot} prop. */
-  set elementRoot(_: HTMLElement);
-
-  /** Getter for {@link TjsApplicationShell.Props.elementRoot | elementRoot} prop. */
-  get elementRoot(): HTMLElement;
-
-  /** Setter for {@link TjsApplicationShell.Props.draggable | draggable} prop. */
-  set draggable(_: any);
-
-  /** Getter for {@link TjsApplicationShell.Props.draggable | draggable} prop. */
-  get draggable(): any;
-
-  /** Setter for {@link TjsApplicationShell.Props.draggableOptions | draggableOptions} prop. */
-  set draggableOptions(_: any);
-
-  /** Getter for {@link TjsApplicationShell.Props.draggableOptions | draggableOptions} prop. */
-  get draggableOptions(): any;
-
-  /** Setter for {@link TjsApplicationShell.Props.padToVisualEdge | padToVisualEdge} prop. */
-  set padToVisualEdge(_: _typhonjs_svelte_runtime_base_svelte_action_dom_style.VisualEdgeSides);
-
-  /** Getter for {@link TjsApplicationShell.Props.padToVisualEdge | padToVisualEdge} prop. */
-  get padToVisualEdge(): _typhonjs_svelte_runtime_base_svelte_action_dom_style.VisualEdgeSides;
-
-  /** Setter for {@link TjsApplicationShell.Props.scrollContainer | scrollContainer} prop. */
-  set scrollContainer(_: boolean | _typhonjs_svelte_runtime_base_svelte_component_container.TJSScrollContainerData);
-
-  /** Getter for {@link TjsApplicationShell.Props.scrollContainer | scrollContainer} prop. */
-  get scrollContainer(): boolean | _typhonjs_svelte_runtime_base_svelte_component_container.TJSScrollContainerData;
-
-  /** Setter for {@link TjsApplicationShell.Props.stylesApp | stylesApp} prop. */
-  set stylesApp(_: any);
-
-  /** Getter for {@link TjsApplicationShell.Props.stylesApp | stylesApp} prop. */
-  get stylesApp(): any;
-
-  /** Setter for {@link TjsApplicationShell.Props.stylesContent | stylesContent} prop. */
-  set stylesContent(_: any);
-
-  /** Getter for {@link TjsApplicationShell.Props.stylesContent | stylesContent} prop. */
-  get stylesContent(): any;
-
-  /** Setter for {@link TjsApplicationShell.Props.appOffsetHeight | appOffsetHeight} prop. */
-  set appOffsetHeight(_: boolean);
-
-  /** Getter for {@link TjsApplicationShell.Props.appOffsetHeight | appOffsetHeight} prop. */
-  get appOffsetHeight(): boolean;
-
-  /** Setter for {@link TjsApplicationShell.Props.appOffsetWidth | appOffsetWidth} prop. */
-  set appOffsetWidth(_: boolean);
-
-  /** Getter for {@link TjsApplicationShell.Props.appOffsetWidth | appOffsetWidth} prop. */
-  get appOffsetWidth(): boolean;
-
-  /** Setter for {@link TjsApplicationShell.Props.contentOffsetHeight | contentOffsetHeight} prop. */
-  set contentOffsetHeight(_: boolean);
-
-  /** Getter for {@link TjsApplicationShell.Props.contentOffsetHeight | contentOffsetHeight} prop. */
-  get contentOffsetHeight(): boolean;
-
-  /** Setter for {@link TjsApplicationShell.Props.contentOffsetWidth | contentOffsetWidth} prop. */
-  set contentOffsetWidth(_: boolean);
-
-  /** Getter for {@link TjsApplicationShell.Props.contentOffsetWidth | contentOffsetWidth} prop. */
-  get contentOffsetWidth(): boolean;
-
-  /** Setter for {@link TjsApplicationShell.Props.contentHeight | contentHeight} prop. */
-  set contentHeight(_: boolean);
-
-  /** Getter for {@link TjsApplicationShell.Props.contentHeight | contentHeight} prop. */
-  get contentHeight(): boolean;
-
-  /** Setter for {@link TjsApplicationShell.Props.contentWidth | contentWidth} prop. */
-  set contentWidth(_: boolean);
-
-  /** Getter for {@link TjsApplicationShell.Props.contentWidth | contentWidth} prop. */
-  get contentWidth(): boolean;
-
-  /** Setter for {@link TjsApplicationShell.Props.transition | transition} prop. */
-  set transition(_: () => undefined);
-
-  /** Getter for {@link TjsApplicationShell.Props.transition | transition} prop. */
-  get transition(): () => undefined;
-
-  /** Setter for {@link TjsApplicationShell.Props.inTransition | inTransition} prop. */
-  set inTransition(_: () => undefined);
-
-  /** Getter for {@link TjsApplicationShell.Props.inTransition | inTransition} prop. */
-  get inTransition(): () => undefined;
-
-  /** Setter for {@link TjsApplicationShell.Props.outTransition | outTransition} prop. */
-  set outTransition(_: () => undefined);
-
-  /** Getter for {@link TjsApplicationShell.Props.outTransition | outTransition} prop. */
-  get outTransition(): () => undefined;
-
-  /** Setter for {@link TjsApplicationShell.Props.transitionOptions | transitionOptions} prop. */
-  set transitionOptions(_: any);
-
-  /** Getter for {@link TjsApplicationShell.Props.transitionOptions | transitionOptions} prop. */
-  get transitionOptions(): any;
-
-  /** Setter for {@link TjsApplicationShell.Props.inTransitionOptions | inTransitionOptions} prop. */
-  set inTransitionOptions(_: {});
-
-  /** Getter for {@link TjsApplicationShell.Props.inTransitionOptions | inTransitionOptions} prop. */
-  get inTransitionOptions(): {};
-
-  /** Setter for {@link TjsApplicationShell.Props.outTransitionOptions | outTransitionOptions} prop. */
-  set outTransitionOptions(_: {});
-
-  /** Getter for {@link TjsApplicationShell.Props.outTransitionOptions | outTransitionOptions} prop. */
-  get outTransitionOptions(): {};
-}
-
-/** Event / Prop / Slot type aliases for {@link TjsApplicationShell | associated component}. */
-declare namespace TjsApplicationShell {
-  /** Props type alias for {@link TjsApplicationShell | associated component}. */
-  export type Props = {
-    transition?: () => undefined;
-    draggable?: any;
-    elementContent?: HTMLElement;
-    elementRoot?: HTMLElement;
-    contentOffsetWidth?: boolean;
-    contentOffsetHeight?: boolean;
-    contentWidth?: boolean;
-    contentHeight?: boolean;
-    draggableOptions?: any;
-    padToVisualEdge?: any;
-    scrollContainer?: any;
-    stylesApp?: any;
-    stylesContent?: any;
-    appOffsetHeight?: boolean;
-    appOffsetWidth?: boolean;
-    inTransition?: () => undefined;
-    outTransition?: () => undefined;
-    transitionOptions?: any;
-    inTransitionOptions?: {};
-    outTransitionOptions?: {};
+    inTransitionOptions?: {} | undefined;
+    outTransitionOptions?: {} | undefined;
   };
-  /** Events type alias for {@link TjsApplicationShell | associated component}. */
+  /** Events type alias for {@link TJSApplicationShell | associated component}. */
   export type Events = { [evt: string]: CustomEvent<any> };
-  /** Slots type alias for {@link TjsApplicationShell | associated component}. */
+  /** Slots type alias for {@link TJSApplicationShell | associated component}. */
   export type Slots = { default: {} };
 }
 
@@ -621,4 +588,4 @@ declare namespace AppShell {
   }
 }
 
-export { AppShell, ApplicationShell, EmptyApplicationShell, TjsApplicationShell as TJSApplicationShell };
+export { AppShell, ApplicationShell, EmptyApplicationShell, TJSApplicationShell };

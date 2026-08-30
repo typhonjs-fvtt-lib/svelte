@@ -85,7 +85,7 @@ declare class SvelteApp<Options extends SvelteApp.Options = SvelteApp.Options>
    *
    * @param {boolean} [opts.force=false] - Force bring to top; will increment z-index by popOut order.
    */
-  bringToTop({ focus, force }?: { focus?: boolean; force?: boolean }): void;
+  bringToTop({ focus, force }?: { focus?: boolean | undefined; force?: boolean | undefined }): void;
   /**
    * Specify the set of config buttons which should appear in the SvelteApp header. Buttons should be returned as
    * an Array of objects. The header buttons which are added to the application can be modified by the
@@ -114,7 +114,7 @@ declare class SvelteApp<Options extends SvelteApp.Options = SvelteApp.Options>
    *
    * @param {number}   [opts.duration=0.1] - Controls content area animation duration in seconds.
    */
-  maximize({ animate, duration }?: { animate?: boolean; duration?: number }): Promise<void>;
+  maximize({ animate, duration }?: { animate?: boolean | undefined; duration?: number | undefined }): Promise<void>;
   /**
    * Provides a mechanism to update the UI options store for minimized.
    *
@@ -129,7 +129,7 @@ declare class SvelteApp<Options extends SvelteApp.Options = SvelteApp.Options>
    *
    * @param {number}   [opts.duration=0.1] - Controls content area animation duration in seconds.
    */
-  minimize({ animate, duration }?: { animate?: boolean; duration?: number }): Promise<void>;
+  minimize({ animate, duration }?: { animate?: boolean | undefined; duration?: number | undefined }): Promise<void>;
   /**
    * Provides a callback after all Svelte components are initialized.
    */
@@ -1934,7 +1934,7 @@ declare class TJSDialog extends SvelteApp {
    *
    * @returns {Promise<T>} A promise for dialog resolution.
    */
-  wait<T>(options?: { reuse?: boolean }): Promise<T>;
+  wait<T>(options?: { reuse?: boolean | undefined }): Promise<T>;
   #private;
 }
 

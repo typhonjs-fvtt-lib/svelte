@@ -14,19 +14,7 @@ import { SvelteComponent } from 'svelte';
  *
  * @internal
  */
-declare class DialogShell extends SvelteComponent<
-  {
-    data?: {};
-    elementContent?: any;
-    elementRoot?: any;
-    dialogComponent?: any;
-    managedPromise?: any;
-  },
-  {
-    [evt: string]: CustomEvent<any>;
-  },
-  {}
-> {
+declare class DialogShell extends SvelteComponent<DialogShell.Props, DialogShell.Events, DialogShell.Slots> {
   /** Setter for {@link DialogShell.Props.elementContent | elementContent} prop. */
   set elementContent(_: any);
 
@@ -40,10 +28,10 @@ declare class DialogShell extends SvelteComponent<
   get elementRoot(): any;
 
   /** Setter for {@link DialogShell.Props.data | data} prop. */
-  set data(_: {});
+  set data(_: {} | undefined);
 
   /** Getter for {@link DialogShell.Props.data | data} prop. */
-  get data(): {};
+  get data(): {} | undefined;
 
   /** Setter for {@link DialogShell.Props.dialogComponent | dialogComponent} prop. */
   set dialogComponent(_: any);
@@ -65,7 +53,7 @@ declare class DialogShell extends SvelteComponent<
 declare namespace DialogShell {
   /** Props type alias for {@link DialogShell | associated component}. */
   export type Props = {
-    data?: {};
+    data?: {} | undefined;
     elementContent?: any;
     elementRoot?: any;
     dialogComponent?: any;

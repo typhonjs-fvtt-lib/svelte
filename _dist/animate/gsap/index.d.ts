@@ -100,7 +100,7 @@ type GsapEasingReference = GsapEasingFunctionName | EasingFunction;
 declare function getGsapEasingFunc(
   easingRef: GsapEasingReference,
   options?: {
-    default?: GsapEasingFunctionName | false;
+    default?: false | GsapEasingFunctionName | undefined;
   },
 ): _runtime_svelte_easing.EasingFunction;
 /**
@@ -108,7 +108,7 @@ declare function getGsapEasingFunc(
  *
  * @see https://greensock.com/docs/v3/GSAP
  */
-declare let gsap: any;
+declare let gsap: undefined;
 /**
  * Provides an object of Gsap and Svelte easing functions that are preconfigured and registered with `gsap`.
  * {@link gsapEasingList} is an index of all the function names that are available in the `gsapEasingFunc` object. You may
