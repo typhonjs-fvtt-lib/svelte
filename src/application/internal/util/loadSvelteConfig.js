@@ -1,3 +1,7 @@
+import {
+   flushSync,
+   mount }                    from '#svelte';
+
 import { TJSSvelte }          from '#runtime/svelte/util';
 import { isObject }           from '#runtime/util/object';
 import { CrossRealm }         from '#runtime/util/realm';
@@ -69,7 +73,9 @@ export function loadSvelteConfig({ app, config, elementRootUpdate } = {})
    /**
     * @type {import('svelte').SvelteComponent}
     */
-   const component = new NewSvelteComponent(svelteConfig);
+   const component = mount(NewSvelteComponent, svelteConfig);
+
+   flushSync();
 
    // Set any eventbus to the config.
    svelteConfig.eventbus = eventbus;
