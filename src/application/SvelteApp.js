@@ -424,15 +424,15 @@ export class SvelteApp extends Application
       }
 
       // Stores the Promises returned from running outro transitions and destroying each Svelte component.
-      const svelteDestroyPromises = [];
+      const svelteUnmountPromises = [];
 
       // Manually invoke the destroy callbacks for all Svelte components.
       for (const entry of this.#svelteData)
       {
          if (!isObject(entry)) { continue; }
 
-         // Use `outroAndDestroy` to run outro transitions before destroying.
-         svelteDestroyPromises.push(TJSSvelte.util.outroAndDestroy(entry.component));
+         // Use `outroAndUnmount` to run outro transitions before unmounting.
+         svelteUnmountPromises.push(TJSSvelte.util.outroAndUnmount(entry.component));
 
          // If any proxy eventbus has been added then remove all event registrations from the component.
          const eventbus = entry.config.eventbus;
@@ -444,7 +444,7 @@ export class SvelteApp extends Application
       }
 
       // Await all Svelte components to destroy.
-      await Promise.allSettled(svelteDestroyPromises);
+      await Promise.allSettled(svelteUnmountPromises);
 
       // Remove from all visible apps tracked.
       TJSAppIndex.delete(this);
