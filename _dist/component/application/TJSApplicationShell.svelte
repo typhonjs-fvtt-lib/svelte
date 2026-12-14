@@ -543,6 +543,7 @@
                  use:applyStyles={stylesContent}
                  use:contentResizeObserver={resizeObservedContent}
                  use:applyVisualEdgeInsets={{ action: 'padThis', sides: padToVisualEdgeActual, update: $appThemeName, store: internal.stores.visualEdgeInsets }}
+                 role=main
                  tabindex=-1>
            {#if isObject(scrollContainerActual)}
               <TJSScrollContainer container={scrollContainerActual} attach={scrollContainerAction}>
@@ -577,6 +578,7 @@
                  use:applyStyles={stylesContent}
                  use:contentResizeObserver={resizeObservedContent}
                  use:applyVisualEdgeInsets={{ action: 'padThis', sides: padToVisualEdgeActual, update: $appThemeName, store: internal.stores.visualEdgeInsets }}
+                 role=main
                  tabindex=-1>
            {#if isObject(scrollContainerActual)}
               <TJSScrollContainer container={scrollContainerActual} attach={scrollContainerAction}>

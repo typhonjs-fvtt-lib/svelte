@@ -5,6 +5,7 @@ import { SvelteSet } from '@typhonjs-svelte/runtime-base/svelte/reactivity';
 import { subscribeIgnoreFirst } from '@typhonjs-svelte/runtime-base/svelte/store/util';
 import { TJSWebStorage, TJSSessionStorage } from '@typhonjs-svelte/runtime-base/svelte/store/web-storage';
 import { propertyStore } from '@typhonjs-svelte/runtime-base/svelte/store/writable-derived';
+import { mount, flushSync } from 'svelte';
 import { TJSSvelte } from '@typhonjs-svelte/runtime-base/svelte/util';
 import { CrossRealm } from '@typhonjs-svelte/runtime-base/util/realm';
 import { StyleSheetResolve } from '@typhonjs-svelte/runtime-base/util/dom/style';
@@ -621,7 +622,9 @@ function loadSvelteConfig({ app, config, elementRootUpdate } = {})
    /**
     * @type {import('svelte').SvelteComponent}
     */
-   const component = new NewSvelteComponent(svelteConfig);
+   const component = mount(NewSvelteComponent, svelteConfig);
+
+   flushSync();
 
    // Set any eventbus to the config.
    svelteConfig.eventbus = eventbus;
@@ -2297,15 +2300,15 @@ class SvelteApp extends Application
       }
 
       // Stores the Promises returned from running outro transitions and destroying each Svelte component.
-      const svelteDestroyPromises = [];
+      const svelteUnmountPromises = [];
 
       // Manually invoke the destroy callbacks for all Svelte components.
       for (const entry of this.#svelteData)
       {
          if (!isObject(entry)) { continue; }
 
-         // Use `outroAndDestroy` to run outro transitions before destroying.
-         svelteDestroyPromises.push(TJSSvelte.util.outroAndDestroy(entry.component));
+         // Use `outroAndUnmount` to run outro transitions before unmounting.
+         svelteUnmountPromises.push(TJSSvelte.util.outroAndUnmount(entry.component));
 
          // If any proxy eventbus has been added then remove all event registrations from the component.
          const eventbus = entry.config.eventbus;
@@ -2317,7 +2320,7 @@ class SvelteApp extends Application
       }
 
       // Await all Svelte components to destroy.
-      await Promise.allSettled(svelteDestroyPromises);
+      await Promise.allSettled(svelteUnmountPromises);
 
       // Remove from all visible apps tracked.
       TJSAppIndex.delete(this);

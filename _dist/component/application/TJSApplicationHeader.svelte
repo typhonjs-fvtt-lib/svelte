@@ -211,7 +211,8 @@
            class:not-draggable={!$storeDraggable}
            on:pointerdown={onPointerdown}
            use:draggable={dragOptions}
-           use:minimizable={$storeMinimizable}>
+           use:minimizable={$storeMinimizable}
+           role=presentation> <!-- In the future supporting keyboard dragging is ideal -->
       {#if mediaType === 'img'}
          <img class="tjs-app-icon keep-minimized" src={getRoutePrefix($storeHeaderIcon)} alt=icon>
       {:else if mediaType === 'font'}

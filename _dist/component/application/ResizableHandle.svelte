@@ -261,7 +261,8 @@
      style:display={isResizable ? 'block' : 'none'}
      on:pointerdown={onPointerdown}
      use:resizable={{ active: isResizable, storeResizing }}
-     bind:this={elementResize}>
+     bind:this={elementResize}
+     role=separator>
 </div>
 
 <style>
