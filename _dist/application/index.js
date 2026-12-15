@@ -2005,6 +2005,13 @@ class SvelteApp extends Application
    #stores;
 
    /**
+    * When in Vite dev / HMR mode holds the HMR unsubscribe function for the main app shell mounted component.
+    *
+    * @type {import('svelte/store').Unsubscriber | undefined}
+    */
+   #unsubscribeHMR;
+
+   /**
     * @param {Partial<import('./types').SvelteApp.Options>} [options] - The options for the application.
     */
    constructor(options = {})
@@ -2250,6 +2257,9 @@ class SvelteApp extends Application
        */
       this._state = states.CLOSING;
 
+      // When in Vite dev / HMR mode unsubscribe from the HMR observation.
+      this.#unsubscribeHMR?.();
+
       // Unsubscribe from any local stores.
       this.#stores.unsubscribe();
 
@@ -2468,13 +2478,12 @@ class SvelteApp extends Application
 
       this.#applicationShellHolder[0] = svelteData.component;
 
-      // If Vite / HMR / svelte_hmr is enabled then add a hook to receive callbacks when the ProxyComponent
+      // If Vite dev server / HMR is enabled subscribe to receive callbacks when the component
       // refreshes. Update the element root accordingly and force an update to TJSPosition.
-      // See this issue for info about `on_hmr`:
-      // https://github.com/sveltejs/svelte-hmr/issues/57
-      if (TJSSvelte.util.isHMRProxy(svelteData.component) && Array.isArray(svelteData.component?.$$?.on_hmr))
+      if (TJSSvelte.util.isHMRProxy(svelteData.config.class))
       {
-         svelteData.component.$$.on_hmr.push(() => () => this.#updateApplicationShell());
+         this.#unsubscribeHMR = TJSSvelte.util.subscribeHMR(svelteData.config.class,
+          () => this.#updateApplicationShell());
       }
 
       this.#svelteData[0] = svelteData;
